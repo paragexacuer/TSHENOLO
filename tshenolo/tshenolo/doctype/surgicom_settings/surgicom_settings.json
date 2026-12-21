@@ -1,0 +1,108 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "creation": "2026-12-21 16:20:43.423925",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "surgicom_settings_section",
+  "enable",
+  "user_details_section",
+  "username",
+  "password",
+  "api_settings_section",
+  "api_settings_column",
+  "token",
+  "column_break_ypgg",
+  "last_data_synced_on",
+  "token_refreshed_on"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "fieldname": "enable",
+   "fieldtype": "Check",
+   "label": "Enable"
+  },
+  {
+   "depends_on": "eval:doc.enable",
+   "fieldname": "api_settings_section",
+   "fieldtype": "Section Break",
+   "label": "API Settings"
+  },
+  {
+   "fieldname": "api_settings_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "token",
+   "fieldtype": "Password",
+   "label": "Token",
+   "read_only": 1
+  },
+  {
+   "fieldname": "token_refreshed_on",
+   "fieldtype": "Datetime",
+   "label": "Token Refreshed on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_data_synced_on",
+   "fieldtype": "Datetime",
+   "label": "Last Data Synced on ",
+   "read_only": 1
+  },
+  {
+   "fieldname": "surgicom_settings_section",
+   "fieldtype": "Section Break",
+   "label": "Surgicom Settings"
+  },
+  {
+   "fieldname": "column_break_ypgg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "user_details_section",
+   "fieldtype": "Section Break",
+   "label": "User Details"
+  },
+  {
+   "fieldname": "username",
+   "fieldtype": "Data",
+   "label": "Username",
+   "options": "Email"
+  },
+  {
+   "fieldname": "password",
+   "fieldtype": "Password",
+   "label": "Password"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-21 16:35:07.680940",
+ "modified_by": "Administrator",
+ "module": "Tshenolo",
+ "name": "Surgicom Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
