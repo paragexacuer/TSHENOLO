@@ -10,6 +10,14 @@
   "user_details_section",
   "username",
   "password",
+  "service_url",
+  "order_import_section",
+  "company",
+  "default_warehouse",
+  "order_import_column",
+  "selling_price_list",
+  "delivery_days",
+  "send_response_on_submit",
   "api_settings_section",
   "api_settings_column",
   "token",
@@ -76,6 +84,58 @@
    "fieldname": "password",
    "fieldtype": "Password",
    "label": "Password"
+  },
+  {
+   "default": "https://services.nettworx.co.za/Surgicom.Services.SupplierInterfaces.Tshenolo_Dev",
+   "fieldname": "service_url",
+   "fieldtype": "Data",
+   "label": "Service URL",
+   "mandatory_depends_on": "eval:doc.enable",
+   "description": "Ends before /token and /api. Change it from Tshenolo_Dev when Surgicom gives the live service."
+  },
+  {
+   "depends_on": "eval:doc.enable",
+   "fieldname": "order_import_section",
+   "fieldtype": "Section Break",
+   "label": "Order Import"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "mandatory_depends_on": "eval:doc.enable"
+  },
+  {
+   "fieldname": "default_warehouse",
+   "fieldtype": "Link",
+   "label": "Default Warehouse",
+   "options": "Warehouse",
+   "description": "Warehouse the Sales Order delivers from."
+  },
+  {
+   "fieldname": "order_import_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "selling_price_list",
+   "fieldtype": "Link",
+   "label": "Selling Price List",
+   "options": "Price List"
+  },
+  {
+   "default": "7",
+   "fieldname": "delivery_days",
+   "fieldtype": "Int",
+   "label": "Delivery Days",
+   "description": "Sales Order delivery date is the order date plus these days."
+  },
+  {
+   "default": "1",
+   "fieldname": "send_response_on_submit",
+   "fieldtype": "Check",
+   "label": "Send Response on Sales Order Submit",
+   "description": "Tell Surgicom what will be supplied and what is on back order when the Sales Order is submitted."
   }
  ],
  "grid_page_length": 50,

@@ -1,5 +1,6 @@
 exclude: 'node_modules|.git'
 default_stages: [pre-commit]
+default_install_hook_types: [pre-commit, commit-msg]
 fail_fast: false
 
 
@@ -62,6 +63,34 @@ repos:
                 tshenolo/templates/includes/.*|
                 tshenolo/public/js/lib/.*
             )$
+
+  - repo: local
+    hooks:
+      - id: no-commit-to-default-branch
+        name: "Don't commit to the default branch"
+        # Asks git which branch is the default. If git cannot tell, such as offline, the commit is allowed.
+        entry: >-
+            bash -c '
+            branch=$(git symbolic-ref --quiet --short HEAD) || exit 0;
+            find_default() { git symbolic-ref --quiet --short refs/remotes/origin/HEAD; };
+            default=$(find_default) || { GIT_TERMINAL_PROMPT=0 git remote set-head origin --auto >/dev/null 2>&1; default=$(find_default); };
+            [ "origin/$branch" != "$default" ] && exit 0;
+            echo "$branch is the default branch. Create a branch first: git switch -c feat/my-change";
+            exit 1'
+        language: system
+        always_run: true
+        pass_filenames: false
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/alessandrojcm/commitlint-pre-commit-hook
+    rev: v9.23.0
+    hooks:
+      - id: commitlint
+        stages: [commit-msg]
 
 ci:
     autoupdate_schedule: weekly

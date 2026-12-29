@@ -34,11 +34,12 @@ def setup():
 
 def set_settings_defaults():
 	# Single doctypes only fall back to field defaults while nothing is stored, so persist them.
-	stored = frappe.db.get_singles_dict("Tshenolo Settings")
-	for df in frappe.get_meta("Tshenolo Settings").fields:
-		if df.default and df.fieldname not in stored:
-			frappe.db.set_single_value("Tshenolo Settings", df.fieldname, df.default)
-	frappe.clear_document_cache("Tshenolo Settings", "Tshenolo Settings")
+	for doctype in ("Tshenolo Settings", "Surgicom Settings"):
+		stored = frappe.db.get_singles_dict(doctype)
+		for df in frappe.get_meta(doctype).fields:
+			if df.default and df.fieldname not in stored:
+				frappe.db.set_single_value(doctype, df.fieldname, df.default)
+		frappe.clear_document_cache(doctype, doctype)
 
 
 def sync_email_templates():

@@ -91,6 +91,7 @@ doc_events = {
 			"tshenolo.events.selling.set_back_order_status",
 			"tshenolo.events.service.validate_service_order",
 		],
+		"on_submit": "tshenolo.doc_events.sales_order.on_submit",
 		"on_change": "tshenolo.events.selling.refresh_competing_orders",
 	},
 	"Delivery Note": {

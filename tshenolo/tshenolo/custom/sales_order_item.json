@@ -1,0 +1,25 @@
+{
+ "custom_fields": [
+  {
+   "allow_on_submit": 0,
+   "depends_on": "custom_surgicom_line_number",
+   "docstatus": 0,
+   "dt": "Sales Order Item",
+   "fieldname": "custom_surgicom_line_number",
+   "fieldtype": "Int",
+   "insert_after": "item_name",
+   "is_system_generated": 0,
+   "label": "Surgicom Line Number",
+   "module": "Tshenolo",
+   "name": "Sales Order Item-custom_surgicom_line_number",
+   "no_copy": 1,
+   "read_only": 1,
+   "reqd": 0
+  }
+ ],
+ "custom_perms": [],
+ "doctype": "Sales Order Item",
+ "links": [],
+ "property_setters": [],
+ "sync_on_migrate": 1
+}

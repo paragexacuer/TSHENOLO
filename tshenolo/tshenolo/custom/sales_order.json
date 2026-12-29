@@ -1,0 +1,26 @@
+{
+ "custom_fields": [
+  {
+   "allow_on_submit": 0,
+   "docstatus": 0,
+   "dt": "Sales Order",
+   "fieldname": "custom_surgicom_order",
+   "fieldtype": "Link",
+   "insert_after": "customer_po_attachment",
+   "is_system_generated": 0,
+   "label": "Surgicom Order",
+   "module": "Tshenolo",
+   "name": "Sales Order-custom_surgicom_order",
+   "no_copy": 1,
+   "options": "Surgicom Order",
+   "read_only": 1,
+   "reqd": 0,
+   "search_index": 1
+  }
+ ],
+ "custom_perms": [],
+ "doctype": "Sales Order",
+ "links": [],
+ "property_setters": [],
+ "sync_on_migrate": 1
+}

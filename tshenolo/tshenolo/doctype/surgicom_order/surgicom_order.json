@@ -1,0 +1,318 @@
+{
+ "actions": [],
+ "autoname": "field:order_number",
+ "creation": "2026-12-28 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "order_number",
+  "order_type",
+  "order_date",
+  "vendor_code",
+  "column_break_status",
+  "status",
+  "reference_doctype",
+  "reference_name",
+  "error",
+  "response_section",
+  "response_status",
+  "response_sent_on",
+  "column_break_response",
+  "response_error",
+  "hospital_section",
+  "account",
+  "customer",
+  "column_break_hospital",
+  "hospital_name",
+  "ship_to_number",
+  "items_section",
+  "items",
+  "totals_section",
+  "comments",
+  "column_break_totals",
+  "extended_price",
+  "vat_total",
+  "total",
+  "response_data_section",
+  "response_data",
+  "data_section",
+  "order_data"
+ ],
+ "fields": [
+  {
+   "fieldname": "order_number",
+   "fieldtype": "Data",
+   "label": "Order Number",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "order_type",
+   "fieldtype": "Data",
+   "label": "Order Type",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "order_date",
+   "fieldtype": "Datetime",
+   "label": "Order Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vendor_code",
+   "fieldtype": "Data",
+   "label": "Vendor Code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_status",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pending\nImported\nFailed\nNot Supported",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Reference Type",
+   "options": "DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Reference Name",
+   "options": "reference_doctype",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "error",
+   "fieldname": "error",
+   "fieldtype": "Small Text",
+   "label": "Error",
+   "read_only": 1
+  },
+  {
+   "fieldname": "hospital_section",
+   "fieldtype": "Section Break",
+   "label": "Hospital"
+  },
+  {
+   "fieldname": "account",
+   "fieldtype": "Data",
+   "label": "Account",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_hospital",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "hospital_name",
+   "fieldtype": "Data",
+   "label": "Hospital Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ship_to_number",
+   "fieldtype": "Data",
+   "label": "Ship To Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "items_section",
+   "fieldtype": "Section Break",
+   "label": "Items"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "Surgicom Order Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "totals_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "comments",
+   "fieldtype": "Small Text",
+   "label": "Comments",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_totals",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "extended_price",
+   "fieldtype": "Float",
+   "label": "Total (excl. VAT)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vat_total",
+   "fieldtype": "Float",
+   "label": "VAT",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total",
+   "fieldtype": "Float",
+   "label": "Total",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "data_section",
+   "fieldtype": "Section Break",
+   "label": "Received Data"
+  },
+  {
+   "fieldname": "order_data",
+   "fieldtype": "Code",
+   "label": "Order Data",
+   "options": "JSON",
+   "description": "As received from Surgicom, without patient, surgeon and visit details.",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.reference_doctype=='Sales Order'",
+   "fieldname": "response_section",
+   "fieldtype": "Section Break",
+   "label": "Response to Surgicom"
+  },
+  {
+   "default": "Not Sent",
+   "fieldname": "response_status",
+   "fieldtype": "Select",
+   "label": "Response Status",
+   "options": "Not Sent\nQueued\nSent\nFailed",
+   "read_only": 1,
+   "in_standard_filter": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "response_sent_on",
+   "fieldtype": "Datetime",
+   "label": "Response Sent On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_response",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "response_error",
+   "fieldname": "response_error",
+   "fieldtype": "Small Text",
+   "label": "Response Error",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "response_data",
+   "fieldname": "response_data_section",
+   "fieldtype": "Section Break",
+   "label": "Sent Response"
+  },
+  {
+   "fieldname": "response_data",
+   "fieldtype": "Code",
+   "label": "Response Data",
+   "options": "JSON",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-28 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Tshenolo",
+ "name": "Surgicom Order",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "search_fields": "order_type,hospital_name,customer",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [
+  {
+   "title": "Pending",
+   "color": "Orange"
+  },
+  {
+   "title": "Imported",
+   "color": "Green"
+  },
+  {
+   "title": "Failed",
+   "color": "Red"
+  },
+  {
+   "title": "Not Supported",
+   "color": "Gray"
+  }
+ ],
+ "title_field": "hospital_name",
+ "track_changes": 1
+}
