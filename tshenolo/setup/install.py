@@ -56,11 +56,15 @@ def sync_email_templates():
 		if frappe.db.exists("Email Template", name):
 			frappe.db.set_value("Email Template", name, values)
 		else:
-			frappe.get_doc({"doctype": "Email Template", "name": name, **values}).insert(ignore_permissions=True)
+			frappe.get_doc({"doctype": "Email Template", "name": name, **values}).insert(
+				ignore_permissions=True
+			)
 
 
 def set_default_print_formats():
 	# Only set once, so a default the user picks later is not overwritten on migrate.
 	for doctype, print_format in DEFAULT_PRINT_FORMATS.items():
 		if not frappe.get_meta(doctype).default_print_format:
-			make_property_setter(doctype, None, "default_print_format", print_format, "Data", for_doctype=True)
+			make_property_setter(
+				doctype, None, "default_print_format", print_format, "Data", for_doctype=True
+			)
